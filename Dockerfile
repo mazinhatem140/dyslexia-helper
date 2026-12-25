@@ -4,7 +4,7 @@
 FROM node:20-alpine AS frontend-builder
 WORKDIR /app/frontend
 COPY frontend/package*.json ./
-RUN npm ci --only=production && npm ci --only=development
+RUN npm install
 COPY frontend/ .
 RUN npm run build
 
@@ -29,10 +29,10 @@ COPY --from=frontend-builder /app/frontend/dist ./frontend/dist
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
-    CMD python -c "import httpx; httpx.get('http://localhost:8001/api/v1/health', timeout=5)" || exit 1
+    CMD python -c "import httpx; httpx.get('http://localhost:' + __import__('os').environ.get('PORT', '8001') + '/api/v1/health', timeout=5)" || exit 1
 
 # Expose port
 EXPOSE 8001
 
 # Run the app
-CMD ["python", "-m", "uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8001"]
+CMD ["sh", "-c", "exec python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port ${PORT:-8001}"]
