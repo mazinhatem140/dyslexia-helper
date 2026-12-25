@@ -85,7 +85,7 @@ jobs:
     - name: Upload build artifact
       uses: actions/upload-artifact@v4
       with:
-        name: frontend-dist
+        name: frontend-dist-${{ matrix.node-version }}
         path: frontend/dist/
 
   security-scan:
