@@ -252,6 +252,66 @@ export function HomePage({ initialDoc, onStartReading }: HomePageProps) {
       </section>
 
       <section className="panel">
+        <h2>🎨 Customize Your Reading</h2>
+        <p className="muted-note">Adjust text display for optimal comfort and independence.</p>
+
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", marginBottom: "20px" }}>
+          <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "14px", fontWeight: "500" }}>Font Size: {settings.fontSize}px</span>
+            <input
+              type="range"
+              min="14"
+              max="32"
+              value={settings.fontSize}
+              onChange={(e) => updateSettings({ fontSize: parseInt(e.target.value) })}
+              style={{ cursor: "pointer" }}
+            />
+          </label>
+
+          <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "14px", fontWeight: "500" }}>Line Height: {settings.lineSpacing.toFixed(1)}</span>
+            <input
+              type="range"
+              min="1.3"
+              max="2.4"
+              step="0.1"
+              value={settings.lineSpacing}
+              onChange={(e) => updateSettings({ lineSpacing: parseFloat(e.target.value) })}
+              style={{ cursor: "pointer" }}
+            />
+          </label>
+
+          <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "14px", fontWeight: "500" }}>Letter Spacing: {settings.letterSpacing}px</span>
+            <input
+              type="range"
+              min="0"
+              max="6"
+              step="0.5"
+              value={settings.letterSpacing}
+              onChange={(e) => updateSettings({ letterSpacing: parseFloat(e.target.value) })}
+              style={{ cursor: "pointer" }}
+            />
+          </label>
+
+          <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+            <span style={{ fontSize: "14px", fontWeight: "500" }}>Theme</span>
+            <select
+              value={settings.theme}
+              onChange={(e) => updateSettings({ theme: e.target.value as ThemeId })}
+              style={{ padding: "8px", borderRadius: "4px", border: "1px solid #ddd", fontFamily: "inherit" }}
+            >
+              <option value="cream">Cream</option>
+              <option value="peach">Peach</option>
+              <option value="grey">Grey</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section className="panel">
         <h2>{m.home.quickComfortTitle}</h2>
         <p className="muted-note">{m.home.quickComfortHint}</p>
         <div className="preset-grid">
