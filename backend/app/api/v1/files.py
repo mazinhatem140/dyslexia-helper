@@ -3,7 +3,11 @@
 import io
 from fastapi import APIRouter, File, UploadFile, HTTPException, Form
 from fastapi.responses import JSONResponse
-import PyPDF2
+
+try:
+    import PyPDF2
+except ImportError:
+    PyPDF2 = None
 
 try:
     from docx import Document
@@ -36,6 +40,11 @@ async def extract_text(
 
         # PDF extraction
         if file.content_type == "application/pdf":
+            if PyPDF2 is None:
+                raise HTTPException(
+                    status_code=400,
+                    detail="PDF support not installed"
+                )
             pdf_reader = PyPDF2.PdfReader(io.BytesIO(content))
             for page in pdf_reader.pages:
                 text += page.extract_text() + "\n"
