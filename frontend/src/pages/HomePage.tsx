@@ -7,6 +7,8 @@ import { extractTextFromImage, type OcrLanguageOption } from "../lib/ocr/ocr";
 import { extractTextFromPdf } from "../lib/ocr/pdf";
 import { cleanExtractedText } from "../lib/ocr/text";
 import type { ThemeId } from "../lib/settings";
+import { AdvancedCustomization } from "../components/AdvancedCustomization";
+import { FileUploadHandler } from "../components/FileUploadHandler";
 
 interface HomePageProps {
   initialDoc: CurrentDocument | null;
@@ -277,6 +279,24 @@ export function HomePage({ initialDoc, onStartReading }: HomePageProps) {
             );
           })}
         </div>
+      </section>
+
+      <section className="panel">
+        <h2>✨ Advanced Customization</h2>
+        <p className="muted-note">Fine-tune every aspect of your reading experience for maximum comfort and independence.</p>
+        <AdvancedCustomization />
+      </section>
+
+      <section className="panel">
+        <h2>📄 Upload Documents</h2>
+        <p className="muted-note">Upload PDF, Word documents, images, or text files for dyslexia-friendly reading.</p>
+        <FileUploadHandler
+          onTextExtracted={(text, filename) => {
+            setTitle(filename);
+            setText(text);
+          }}
+          onError={(error) => setExtractError(error)}
+        />
       </section>
     </div>
   );
