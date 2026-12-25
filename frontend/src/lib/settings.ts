@@ -21,6 +21,17 @@ export interface ReadingSettings {
   cloudAiConsent: boolean;
   selectedVoiceEn: string;
   selectedVoiceAr: string;
+  // Advanced customization
+  fontFamily?: string;
+  fontWeight?: string;
+  textColor?: string;
+  backgroundColor?: string;
+  readingLayout?: string;
+  textAlign?: string;
+  enableHighlighting?: boolean;
+  enableFocusMode?: boolean;
+  enhancedArabic?: boolean;
+  language?: string;
 }
 
 export const SETTINGS_LIMITS = {
