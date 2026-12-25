@@ -146,42 +146,32 @@ export function HomePage({ initialDoc, onStartReading }: HomePageProps) {
   return (
     <div className="page-stack">
       <section className="hero-card">
-        <h1>📚 Dyslexia Helper</h1>
-        <p className="subtitle">Read and study independently with personalized reading support</p>
-        <p className="privacy-pill">No login needed. Everything stays in your browser. Your privacy is protected.</p>
+        <h1>{m.home.title}</h1>
+        <p className="subtitle">{m.home.subtitle}</p>
+        <p className="privacy-pill">{m.home.privacyNote}</p>
       </section>
 
-      <section className="panel" style={{ textAlign: "center", padding: "32px 20px" }}>
-        <h2 style={{ fontSize: "24px", marginBottom: "12px" }}>📤 Upload Your Study Material</h2>
-        <p style={{ marginBottom: "24px", fontSize: "16px", color: "#666" }}>
-          Upload a PDF, Word document, image, or text file to start reading with customized display
-        </p>
-
-        <label className="btn btn-primary" style={{ display: "inline-block", padding: "12px 24px", fontSize: "16px", cursor: "pointer" }}>
-          Choose File
-          <input
-            type="file"
-            accept=".txt,.pdf,.docx,.doc,image/png,image/jpeg,image/webp,text/plain,application/pdf"
-            onChange={handleFileUpload}
-            hidden
-            style={{ display: "none" }}
-          />
-        </label>
-
-        <p style={{ marginTop: "16px", fontSize: "14px", color: "#999" }}>Or try an example:</p>
-
-        <div className="sample-row" style={{ marginTop: "12px" }}>
+      <section className="panel">
+        <div className="sample-row">
           <button type="button" className="btn btn-secondary" onClick={() => applySample("en")}>
-            English Example
+            {m.home.tryEn}
           </button>
           <button type="button" className="btn btn-secondary" onClick={() => applySample("ar")}>
-            Arabic Example
+            {m.home.tryAr}
           </button>
           <button type="button" className="btn btn-secondary" onClick={() => applySample("mixed")}>
-            Mixed Text
+            {m.home.tryMixed}
           </button>
+          <label className="btn btn-secondary file-btn">
+            {m.home.uploadLabel}
+            <input
+              type="file"
+              accept=".txt,.pdf,image/png,image/jpeg,image/webp,text/plain,application/pdf"
+              onChange={handleFileUpload}
+              hidden
+            />
+          </label>
         </div>
-      </section>
 
         {extractStatus && (
           <div className="notice-banner" role="status" style={{ marginTop: "0.75rem" }}>
@@ -263,7 +253,7 @@ export function HomePage({ initialDoc, onStartReading }: HomePageProps) {
 
       <section className="panel">
         <h2>🎨 Customize Your Reading</h2>
-        <p className="muted-note">Make text easier to read by adjusting fonts, spacing, and colors. Find your perfect reading settings.</p>
+        <p className="muted-note">Adjust text display for optimal comfort and independence.</p>
 
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", marginBottom: "20px" }}>
           <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
